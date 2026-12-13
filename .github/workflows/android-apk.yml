@@ -1,0 +1,29 @@
+name: Build JITENDRA HEADSHOT PRO APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Extract project
+        run: unzip -q JitendraHeadshotPro-AndroidStudio-Project.zip
+
+      - name: Build APK
+        run: gradle -p JitendraHeadshotPro :app:assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: JITENDRA-HEADSHOT-PRO-APK
+          path: JitendraHeadshotPro/app/build/outputs/apk/debug/app-debug.apk
